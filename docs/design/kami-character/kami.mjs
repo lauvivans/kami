@@ -134,19 +134,8 @@ const woman = ({ eye = "closed", mouth = "smile", tilt = 0 } = {}) =>
   '<g transform="rotate(' +
   tilt +
   ' 200 190)">' +
-  el(HEADP, SKIN) +
-  el(
-    "M200 74C180 100 166 110 153 136 146 92 164 62 200 62S254 92 247 136C234 110 218 100 200 74Z",
-    INK
-  ) +
-  eyes[eye] +
-  line("M201 136Q207 150 199 151", SKIND, 4) +
-  mouths[mouth] +
-  '<circle cx="172" cy="152" r="9" fill="' +
-  RED +
-  '" opacity=".5"/><circle cx="228" cy="152" r="9" fill="' +
-  RED +
-  '" opacity=".5"/><circle cx="151" cy="160" r="7" fill="' +
+  face(eye, mouth) +
+  '<circle cx="151" cy="160" r="7" fill="' +
   MUST +
   '"/><circle cx="249" cy="160" r="7" fill="' +
   MUST +
