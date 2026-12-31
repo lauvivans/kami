@@ -28,8 +28,6 @@ const metadata: IMetadata = {
         path: "/banners/page-example.webp",
       },
       icon: {
-        author: "Paula Lee",
-        link: "https://www.flaticon.com/free-sticker/drink_7465398?related_id=7465398",
         path: "/icons/page-example.png",
       },
       component: PageExample,

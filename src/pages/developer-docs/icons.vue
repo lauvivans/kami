@@ -50,12 +50,9 @@ about: {
 
   <Heading :level="3">Page icons</Heading>
   <Text
-    >Page icons and banners are images, set in the metadata. This site uses a
-    sticker from Paula Lee's
-    <Link href="https://www.flaticon.com/free-sticker/drink_7465398"
-      >coffee shop pack</Link
-    >
-    and credits it through the <Code inline>author</Code> and
+    >Page icons and banners are images, set in the metadata. This site uses
+    Kami, the project's own character. If you use someone else's image, credit
+    it through the <Code inline>author</Code> and
     <Code inline>link</Code> fields.</Text
   >
   <Code lang="ts">{{ pageIcon }}</Code>

@@ -28,9 +28,7 @@ export const posts = markdownPages(
 );
 
 const coffeeIcon: PageInfo["icon"] = {
-  author: "Paula Lee",
   path: "/icons/page-example.png",
-  link: "https://www.flaticon.com/free-sticker/drink_7465398?related_id=7465398",
 };
 
 const restaurantBanner: PageInfo["banner"] = {
