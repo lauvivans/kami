@@ -1,4 +1,4 @@
-// Renders the mug scene over the page icon of the site, the template and the library.
+// Renders the mug scene over the page icon of the site and the template.
 import { Buffer } from "node:buffer";
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
@@ -11,6 +11,5 @@ const png = await sharp(Buffer.from(icon("mug")), { density: 144 })
 for (const file of [
   "public/icons/page-example.png",
   "template/public/icons/page-example.png",
-  "packages/core/assets/img/default-icons/eating.png",
 ])
   writeFileSync(`${import.meta.dirname}/../../../${file}`, png);
