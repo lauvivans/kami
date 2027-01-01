@@ -3,8 +3,6 @@ title: Hello, world
 date: 2026-11-22
 icon:
   path: /icons/page-example.png
-  author: Paula Lee
-  link: https://www.flaticon.com/free-sticker/drink_7465398?related_id=7465398
 ---
 
 This post is a **Markdown file**. Kami turns it into a page when the portfolio builds, with the same blocks as the other pages.
