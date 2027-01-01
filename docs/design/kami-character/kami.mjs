@@ -21,6 +21,9 @@ const CREAM = "#fff1d6",
   MILK = "#fff4e2",
   GRAY = "#cfd3d6",
   GRAYD = "#aab1b7";
+const HAIR_LIGHT = "#5a3a4e";
+// The hair has the same color as the eyes and lines, so a mark tells it apart for recolor().
+const HAIR_MARK = 'class="hair"';
 // SVG helpers: a filled shape, a round line, and a group moved, turned and scaled.
 const el = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`;
 const line = (d, c, w) =>
@@ -111,9 +114,10 @@ const mouths = {
 const woman = ({ eye = "closed", mouth = "smile", tilt = 0 } = {}) =>
   el(
     "M200 54C136 48 116 104 124 158 130 210 92 236 104 292 160 322 262 318 298 288 308 236 270 212 276 158 284 104 262 58 200 54Z",
-    INK
+    INK,
+    HAIR_MARK
   ) +
-  line("M136 150Q142 214 118 268M264 150Q258 214 284 266", "#5a3a4e", 4) +
+  line("M136 150Q142 214 118 268M264 150Q258 214 284 266", HAIR_LIGHT, 4) +
   el(
     limb([
       [200, 176, 42],
@@ -243,7 +247,8 @@ const face = (eye, mouth) =>
   el(HEADP, SKIN) +
   el(
     "M200 74C180 100 166 110 153 136 146 92 164 62 200 62S254 92 247 136C234 110 218 100 200 74Z",
-    INK
+    INK,
+    HAIR_MARK
   ) +
   eyes[eye] +
   line("M201 136Q207 150 199 151", SKIND, 4) +
@@ -542,3 +547,11 @@ export const icon = (name) => {
     `<g clip-path="url(#tile)">${scenes[name]()}${el(`M0 ${TABLE_Y}H400V440H0Z`, TABLE)}</g>`
   );
 };
+
+// The same SVG with other hair and skin colors. Eyes, eyebrows and lines keep theirs.
+export const recolor = (svg, { hair, hairLight, skin, skinShade }) =>
+  svg
+    .replaceAll(`fill="${INK}" ${HAIR_MARK}`, `fill="${hair}"`)
+    .replaceAll(HAIR_LIGHT, hairLight)
+    .replaceAll(SKIN, skin)
+    .replaceAll(SKIND, skinShade);

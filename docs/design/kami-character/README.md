@@ -20,7 +20,7 @@ Every scene is a coffee moment: `mug`, `sip`, `moka`, `latte`, `pour`, `two`, `p
 
 ## Files
 
-- `kami.mjs`: the drawing, with no dependencies. `icon(name)` returns a scene as an SVG tile, `scenes` has the drawings without the tile, and `textured()` adds the rough edges and the grain to any composition.
+- `kami.mjs`: the drawing, with no dependencies. `icon(name)` returns a scene as an SVG tile, `scenes` has the drawings without the tile, and `textured()` adds the rough edges and the grain to any composition. `recolor()` changes the hair and skin of an SVG, for a portfolio that wants its own version of her.
 - `render.mjs`: writes the `mug` icon to `public/`, `template/public/` and the library's default icons. It needs `sharp`, which isn't a dependency of the project:
 
 ```sh
