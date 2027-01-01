@@ -4,7 +4,7 @@ Kami is a woman having coffee at her table. She is an original character, drawn 
 
 ## Character sheet
 
-- **Hair:** long, straight, almost black, parted in the middle.
+- **Hair:** long, wavy, almost black, parted in the middle.
 - **Face:** brown skin, soft red cheeks, small features. Eyes closed, open or looking down.
 - **Clothes:** blue sweater with a high collar and round yellow earrings. They don't change between scenes.
 - **Mood:** calm and warm. She smiles, with the mouth closed or open.
