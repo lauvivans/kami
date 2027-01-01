@@ -347,41 +347,31 @@ export const scenes = {
     at(200, 272, 0, 0.62, el(HEART, MILK)) +
     hold(104, 304) +
     flip(hold(104, 304)),
-  // A nap by the cup
-  nap: () =>
-    el("M170 400C160 260 204 196 270 194 330 196 356 270 352 400Z", BLUE) +
-    el(
-      "M300 204C340 220 356 280 352 400H318C326 320 326 250 300 204Z",
-      BLUED,
-      'opacity=".5"'
+  // Pour-over coffee
+  pour: () =>
+    woman({ eye: "down", tilt: -5 }) +
+    line("M163 232Q156 236 155 262", "#a9d3e6", 6) +
+    el("M116 290H184L190 336H110Z", "#e4eef0", 'opacity=".9"') +
+    el("M114 306H186L190 336H110Z", COFFEE) +
+    line("M122 300L119 326", "#fff", 4) +
+    el("M108 244H192L166 284H134Z", PAPER) +
+    el("M172 244H192L166 284H156Z", "#e6d5bc") +
+    el("M104 240H196V250H104Z", RED) +
+    el("M122 282H178V292H122Z", RED) +
+    at(
+      258,
+      250,
+      -10,
+      1,
+      line("M-30 20C-62 22 -52 -34 -88 -38", GRAYD, 10) +
+        line("M30 -18C62 -22 64 30 34 30", COFFEE, 10) +
+        el("M-28 -30H28L38 38Q0 46 -38 38Z", GRAY) +
+        el("M12 -30H28L38 38Q28 41 16 42Z", GRAYD) +
+        el("M-30 -30Q0 -48 30 -30Z", GRAYD) +
+        `<circle cy="-44" r="6" fill="${COFFEE}"/>`
     ) +
-    el(
-      "M238 182C180 150 96 180 74 240 60 282 84 330 60 350H270C282 300 280 210 238 182Z",
-      INK
-    ) +
-    el(
-      limb([
-        [336, 312, 58],
-        [230, 324, 46],
-        [120, 322, 36],
-      ]),
-      BLUE
-    ) +
-    '<g transform="translate(168 262) rotate(-74) scale(1.02) translate(-200 -134)">' +
-    face("closed", "smile") +
-    '<circle cx="249" cy="160" r="7" fill="' +
-    MUST +
-    '"/></g>' +
-    el(
-      limb([
-        [122, 322, 28],
-        [98, 318, 28],
-      ]),
-      SKIN
-    ) +
-    small(298, 306, 0, RED, REDD, 1.15) +
-    steam(290, 268, 0.9, 0, INK) +
-    line("M262 118H284L262 144H284M300 82H316L300 102H316", INK, 6),
+    flip(hold(88, 262)) +
+    hold(94, 312),
   // One for you
   two: () =>
     woman({ eye: "open", mouth: "grin", tilt: 4 }) +

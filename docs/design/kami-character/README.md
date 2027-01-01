@@ -16,7 +16,7 @@ The colors are the constants at the top of `kami.mjs`.
 
 ## Scenes
 
-Every scene is a coffee moment: `mug`, `sip`, `moka`, `latte`, `nap`, `two`, `press`, `togo`, `laptop`, `tower`, `book`, `cake` and `iced`. This site and the template use `mug`.
+Every scene is a coffee moment: `mug`, `sip`, `moka`, `latte`, `pour`, `two`, `press`, `togo`, `laptop`, `tower`, `book`, `cake` and `iced`. This site and the template use `mug`.
 
 ## Files
 
