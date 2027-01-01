@@ -1,4 +1,4 @@
-// Kami, the character, drawn in code: a woman with long hair at a table, having coffee.
+// Kami, the character, drawn in code: a woman with long wavy hair at a table, having coffee.
 // Everything is a flat shape without an outline. See README.md for the character sheet.
 export const BACKGROUND = "#fbeedb";
 export const TABLE = "#d98c5f";
@@ -111,13 +111,44 @@ const mouths = {
       INK
     ) + el("M190 163Q200 167 210 163L209 168Q200 171 191 168Z", PAPER),
 };
+// Wavy hair behind her head and shoulders: round on top, then a wave down each side. The sides are
+// out of step, so they don't mirror each other.
+const curve = (y, size, offset) =>
+  size * Math.sin(((y - 105) / 60) * 2 * Math.PI + offset);
+const edge = (y) =>
+  y < 132
+    ? 89 * Math.sqrt(Math.max(0, 1 - ((132 - y) / 85.7) ** 2))
+    : 89 + (y - 132) * 0.13;
+const points = (from, to, x) => {
+  const list = [];
+  for (let y = from; y <= to; y += 2) list.push(`${x(y).toFixed(1)} ${y}`);
+  return list;
+};
+const side = (dir, offset) =>
+  points(46, 300, (y) => {
+    const grow = Math.min(1, Math.max(0, (y - 105) / 70));
+    return 200 + dir * (edge(y) + grow * curve(y, 9, offset));
+  });
+const strand = (dir, offset, x, from, to) =>
+  "M" +
+  points(
+    from,
+    to,
+    (y) => 200 + dir * (x + 0.13 * (y - from) + curve(y, 7, offset))
+  ).join("L");
+const strands = [
+  [-1, 0],
+  [1, 0.9],
+].flatMap(([dir, offset]) => [
+  strand(dir, offset, 66, 122, 274),
+  strand(dir, offset, 78, 190, 284),
+]);
+const outline = [...side(-1, 0), ...side(1, 0.9).reverse()].join("L");
+const hair =
+  el(`M${outline}Z`, INK, HAIR_MARK) + line(strands.join(""), HAIR_LIGHT, 4);
+
 const woman = ({ eye = "closed", mouth = "smile", tilt = 0 } = {}) =>
-  el(
-    "M200 54C136 48 116 104 124 158 130 210 92 236 104 292 160 322 262 318 298 288 308 236 270 212 276 158 284 104 262 58 200 54Z",
-    INK,
-    HAIR_MARK
-  ) +
-  line("M136 150Q142 214 118 268M264 150Q258 214 284 266", HAIR_LIGHT, 4) +
+  hair +
   el(
     limb([
       [200, 176, 42],
@@ -549,9 +580,9 @@ export const icon = (name) => {
 };
 
 // The same SVG with other hair and skin colors. Eyes, eyebrows and lines keep theirs.
-export const recolor = (svg, { hair, hairLight, skin, skinShade }) =>
+export const recolor = (svg, { hair: hairColor, hairLight, skin, skinShade }) =>
   svg
-    .replaceAll(`fill="${INK}" ${HAIR_MARK}`, `fill="${hair}"`)
+    .replaceAll(`fill="${INK}" ${HAIR_MARK}`, `fill="${hairColor}"`)
     .replaceAll(HAIR_LIGHT, hairLight)
     .replaceAll(SKIN, skin)
     .replaceAll(SKIND, skinShade);
